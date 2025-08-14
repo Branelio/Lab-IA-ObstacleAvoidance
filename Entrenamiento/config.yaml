@@ -1,0 +1,50 @@
+# El bloque 'behaviors' contiene todos los comportamientos que vamos a entrenar.
+# El nombre 'ObstacleAvoidance' debe coincidir exactamente con el campo 'Behavior Name'
+# del componente Behavior Parameters en tu agente en Unity.
+behaviors:
+  ObstacleAvoidance:
+    # El tipo de algoritmo de entrenamiento. PPO (Proximal Policy Optimization) es muy común y eficaz.
+    trainer_type: ppo
+
+    # Hiperparámetros: Estos son los ajustes que controlan el proceso de aprendizaje.
+    hyperparameters:
+      # `batch_size`: Cuántas experiencias (pasos del agente) usar para una actualización del modelo.
+      batch_size: 1024
+      # `buffer_size`: Cuántas experiencias el agente guarda en memoria antes de empezar a aprender.
+      buffer_size: 10240
+      # `learning_rate`: Cuán grande es cada paso que el modelo toma para corregir sus errores.
+      learning_rate: 0.0003
+      # `beta`: Parámetro para la exploración del agente (mayor beta = más exploración aleatoria).
+      beta: 0.005
+      # `epsilon`: Cuánto puede cambiar la política de acciones en cada actualización.
+      epsilon: 0.2
+      # `lambd`: Parámetro para el cálculo de la ventaja generalizada.
+      lambd: 0.95
+      # `num_epoch`: Cuántas veces el algoritmo revisa el mismo conjunto de datos para aprender.
+      num_epoch: 3
+      # `learning_rate_schedule`: Cómo cambia el learning rate a lo largo del tiempo.
+      learning_rate_schedule: linear
+
+    # Configuración de la red neuronal.
+    network_settings:
+      # `hidden_units`: El número de neuronas en cada capa oculta de la red neuronal.
+      hidden_units: 128
+      # `num_layers`: El número de capas ocultas.
+      num_layers: 2
+
+    # Señales de recompensa.
+    reward_signals:
+      # `extrinsic`: Recompensas que le das manualmente al agente en el script (colisión, supervivencia).
+      extrinsic:
+        # `gamma`: El factor de descuento para recompensas futuras. Un valor de 0.99 valora más las recompensas futuras.
+        gamma: 0.99
+        # `strength`: La importancia de esta señal de recompensa.
+        strength: 1.0
+
+    # Opciones generales de entrenamiento.
+    # `max_steps`: El número total de pasos de simulación que se ejecutará el entrenamiento.
+    max_steps: 500000
+    # `time_horizon`: Cuántos pasos se recopilan en un solo lote de experiencia antes de enviarlos a Python.
+    time_horizon: 64
+    # `summary_freq`: Con qué frecuencia se registran las métricas en TensorBoard.
+    summary_freq: 5000

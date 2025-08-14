@@ -1,0 +1,34 @@
+# Unity
+Library/
+Temp/
+Obj/
+Builds/
+.vs/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.meta
+*.pidb.meta
+*.unity_build_log
+*.unity
+*.unity.meta
+.DS_Store
+*.apk
+*.aab
+
+# Rider
+.idea/
+.Rider/
+
+# Visual Studio Code
+.vscode/
+
+# Logs
+Logs/
